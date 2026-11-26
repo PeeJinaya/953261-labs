@@ -19,7 +19,8 @@ npm start        # Part D — the daily report
 ## My own function (Part D)
 
 Function name: cheapDrinks
-
+What it returns: A new array of menu items that are drinks and have a price at or below a given maxPrice threshold (for example, cheapDrinks(menu, maxPrice = 5)).
+Array methods used: .filter() to keep only menu items matching the drink category and price limit.
 
 
 ## What I learned today

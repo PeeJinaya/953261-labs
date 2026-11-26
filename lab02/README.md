@@ -18,7 +18,8 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-_Name of your function, what it returns, and which array methods it uses._
+Function name: cheapDrinks
+
 
 
 ## What I learned today

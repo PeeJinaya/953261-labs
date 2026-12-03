@@ -15,16 +15,18 @@ export function escapeHtml(text) {
 //   <li class="card" data-id="D01"><h3>Thai Iced Tea</h3><p>45 THB</p></li>
 //   sold out: class "card sold-out" and the text "50 THB · sold out"
 export function menuCard(item) {
-  const{id, name, price, avaiable} = item;
+  const{id, name, price, available} = item;
   const className = available ? "card" : "card sold-out";
   const priceText = available ? `${price} THB` : `${price} THB · sold out`;
+
+  return `<li class="${className}" data-id="${id}"><h3>${escapeHtml(name)}</h3><p>${priceText}</p></li>`
 }
 
 // Task 6 — all cards as ONE string. An empty array gives <li class="empty">No items found</li>
 //   Hint: map, then join. Which separator?
 export function menuList(items) {
   if(items.length === 0){
-    return '<li class="empty">No items found<li>';
+    return '<li class="empty">No items found</li>';
   }
 
   return items.map(menuCard).join("");

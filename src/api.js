@@ -7,9 +7,9 @@
 //   If the server answers with an error status (404, 500…), throw new Error(`HTTP ${status}`).
 //   Hint: two awaits. res.ok is false for 404 and 500.
 export async function getJSON(url) {
-  const res =  await fetch(url);
+  const res = await fetch(url);
 
-  if(!res.ok){
+  if (!res.ok) {
     throw new Error(`HTTP ${res.status}`);
   }
 
@@ -30,10 +30,12 @@ export async function getItem(id, base = "") {
 // Task 4 — the shop (GET /api/shop) AND the menu, fetched at the same time with Promise.all.
 //   Returns { shop, menu }
 export async function getPageData(base = "") {
-  const[shop, menu] = await Promise.all([
+  const [shop, menu] = await Promise.all([
     getJSON(`${base}/api/shop`),
     getMenu(base)
   ]);
+
+  return { shop, menu }
 }
 
 // Task 8 (Part D, solo) — current weather in Chiang Mai from the public Open-Meteo API.

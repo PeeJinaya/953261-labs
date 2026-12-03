@@ -35,7 +35,7 @@ export async function getPageData(base = "") {
     getMenu(base)
   ]);
 
-  return { shop, menu }
+  return { shop, menu };
 }
 
 // Task 8 (Part D, solo) — current weather in Chiang Mai from the public Open-Meteo API.

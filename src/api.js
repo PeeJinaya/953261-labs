@@ -45,5 +45,11 @@ export const WEATHER_URL =
   "&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FBangkok";
 
 export async function getWeather() {
-  // TODO Task 8
+  const data = await getJSON(WEATHER_URL);
+
+  return{
+    temperature: data.current.temperature_2m,
+    humidity: data.current.relative_humidity_2m,
+    time: data.current.time
+  };
 }
